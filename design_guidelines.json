@@ -1,0 +1,85 @@
+{
+  "project_name": "RGpix-3D-Viewer",
+  "theme": "DARK",
+  "archetype": "4_Swiss_High_Contrast",
+  "design_philosophy": "A professional, distraction-free 'Control Room' environment designed specifically for 3D model inspection. Employs stark technical aesthetics, high-density data display, and rigid grid structures to put the 3D canvas front and center.",
+  "colors": {
+    "background": "#050505",
+    "surface": "#121212",
+    "surface_hover": "#1A1A1A",
+    "border": "#262626",
+    "border_active": "#404040",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#8A8A8A",
+    "accent_primary": "#0044FF",
+    "accent_secondary": "#002FA7",
+    "warning": "#FFB800",
+    "danger": "#FF3333",
+    "success": "#00CC66"
+  },
+  "typography": {
+    "heading_font": "Outfit",
+    "body_font": "Inter",
+    "mono_font": "JetBrains Mono",
+    "scales": {
+      "h1": "text-2xl tracking-tight font-medium",
+      "h2": "text-xl tracking-tight font-medium",
+      "h3": "text-lg tracking-tight",
+      "body": "text-sm leading-relaxed",
+      "small": "text-xs text-[#8A8A8A]",
+      "overline": "text-[10px] uppercase tracking-[0.2em] font-mono text-[#8A8A8A]"
+    }
+  },
+  "layout_strategy": {
+    "type": "Control Room Grid",
+    "structure": "100vh application shell. Top navbar (48px height), Left Sidebar (Model Hierarchy & Formats - 240px width), Right Sidebar (Properties Panel: Lighting, Materials, Animation - 320px width), Central area (3D Viewport canvas).",
+    "spacing": "Dense. p-3 or p-4 inside panels. gap-2 or gap-4 for internal grid items. No loose white space.",
+    "borders": "Exposed grid skeleton. border-r and border-b on panels using border-[#262626]. No border-radius on main panels (0px), extremely subtle radius on inner inputs (rounded-sm).",
+    "shadows": "None. Rely entirely on 1px borders and surface color shifts for elevation."
+  },
+  "surface_styles": {
+    "panels": "Flat solid background (bg-[#121212]). 1px solid border (border-[#262626]).",
+    "inputs": "Flat solid background darker than panel (bg-[#050505]). 1px border. Focus state uses ring-1 ring-[#0044FF].",
+    "buttons": "Primary: Solid accent background with white text. Secondary: Transparent with 1px border and hover:bg-[#1A1A1A].",
+    "canvas": "Pitch black (bg-[#050505]) to ensure high contrast with the 3D models."
+  },
+  "components": {
+    "panels": "Use pure HTML/Tailwind for the main layout grid. No Shadcn Card components for the main shell.",
+    "controls": "Use Shadcn components (Tabs, Slider, Switch, Select, Accordion) heavily customized for a dense, technical look (h-8 instead of h-10, smaller text, squared off edges).",
+    "icons": "Phosphor Icons (@phosphor-icons/react) - strict weight (Regular or Duotone).",
+    "3d_viewer": "React Three Fiber (@react-three/fiber) + Drei (@react-three/drei). Use <Canvas>, <OrbitControls>, <Environment>, <Stage>. Implement wireframe via material property."
+  },
+  "interaction_and_motion": {
+    "hover_states": "Instant color shifts on borders or backgrounds. No sluggish transitions.",
+    "focus_states": "Crisp 1px ring in accent color. No soft shadows.",
+    "loading": "Technical monospaced percentage counter or a minimalist ASCII spinner.",
+    "3d_interactions": "Smooth orbit controls, instantaneous material updates, fluid animation playback."
+  },
+  "media_and_images": {
+    "3d_empty_state": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/6486882b-b12e-458c-a776-0323af51fedf/images/15c7ac4df3081ecd5509bc3308ebd08825de4e979ed52c911fc6a792a22e2a49.png",
+      "description": "A sleek, dark-themed 3D model placeholder showing an abstract wireframe sphere glowing subtly in neon blue against a pitch black background.",
+      "usage": "Use as the placeholder image in the central canvas when no 3D model is uploaded. Can be used as an image tag or background."
+    },
+    "abstract_background": {
+      "url": "https://images.unsplash.com/photo-1691137493205-111951566e72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMDNEJTIwc2hhcGVzJTIwZGFyayUyMGJhY2tncm91bmR8ZW58MHx8fHwxNzc2MTUzODMzfDA&ixlib=rb-4.1.0&q=85",
+      "description": "Close up of a black and blue abstract 3D object.",
+      "usage": "Optional use for a welcome modal, landing screen, or file dropzone background."
+    }
+  },
+  "accessibility_and_testing": {
+    "contrast": "Ensure all text meets minimum 4.5:1 ratio against the dark background. Gray text must not be too dark.",
+    "data_testid": "Mandatory on all interactable elements (e.g., data-testid='upload-model-btn', data-testid='wireframe-toggle', data-testid='lighting-intensity-slider').",
+    "keyboard_nav": "Ensure sliders and toggles are keyboard accessible."
+  },
+  "instructions_to_main_agent": [
+    "Build a 100vh, full-screen layout. Avoid vertical scrolling on the document body; use overflow-y-auto only inside the side panels.",
+    "Implement the UI using a 3-column flex or grid layout: Left Sidebar (240px), Main Canvas (flex-1), Right Sidebar (320px).",
+    "IMPORTANT: Write code in standard .js/.jsx files as the setup does not use TypeScript (.tsx).",
+    "Install @react-three/fiber, @react-three/drei, and three for the 3D viewer.",
+    "Use standard Shadcn components for UI controls (Tabs for switching between Light/Material/Animation panels, Sliders for values, Switch for wireframe).",
+    "Keep border-radius minimal (0px to 4px max) to maintain the technical 'Swiss Brutalist' aesthetic.",
+    "Ensure the empty state clearly prompts the user to upload a model, displaying the generated '3d_empty_state' image.",
+    "Use @phosphor-icons/react for technical clarity (e.g., Cube, Lightbulb, Sun, Play, Pause, Upload)."
+  ]
+}
